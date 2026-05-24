@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareAi - Your Personal Health Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb" />
+</head>
+<body>
+  <div class="container">
+    <button id="profileLogo" type="button" class="profile-logo hidden" aria-label="Open profile details" title="View saved profile details">
+      <span id="profileInitials">AI</span>
+    </button>
+    <header>
+      <div class="app-header">
+        <h1>CareAi</h1>
+        <p class="app-tagline">Your Personal Health Companion</p>
+      </div>
+      <p id="pageSubtitle">A calm, friendly guide for your symptoms and wellness.</p>
+      <p id="greeting" class="greeting hidden"></p>
+      <div class="hero-visual">
+        <div class="hero-item hero-report">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="15" width="80" height="90" rx="12" fill="#e0efff"/><rect x="32" y="28" width="56" height="10" rx="4" fill="#2563eb"/><rect x="32" y="46" width="56" height="8" rx="4" fill="#67a9ff"/><rect x="32" y="60" width="40" height="8" rx="4" fill="#9dc7ff"/><rect x="32" y="74" width="28" height="8" rx="4" fill="#9dc7ff"/><path d="M40 100h40" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/></svg>
+          <p>Health report</p>
+        </div>
+        <div class="hero-item hero-doctor">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="32" r="18" fill="#cfe6ff"/><path d="M42 62c0-10 8-18 18-18s18 8 18 18v26h-36V62Z" fill="#2563eb"/><path d="M53 68h14v18H53z" fill="#eff8ff"/><path d="M36 86c0 10 8 18 18 18s18-8 18-18" stroke="#2563eb" stroke-width="4" fill="none"/></svg>
+          <p>Doctor support</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" id="profileCard">
+        <h2>Profile</h2>
+        <p id="profileIntro">Your profile is saved here to personalize guidance. Fill it once and return any time.</p>
+
+        <form id="profileForm">
+          <label>
+            Name
+            <input type="text" id="name" placeholder="Your name" required />
+          </label>
+
+          <label>
+            Age
+            <input type="number" id="age" min="1" max="120" required />
+          </label>
+
+          <label>
+            Sex
+            <select id="sex" required>
+              <option value="">Select</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Weight (kg)
+            <input type="number" id="weight" min="20" max="300" required />
+          </label>
+
+          <label>
+            Height (cm, optional)
+            <input type="number" id="height" min="100" max="250" />
+          </label>
+
+          <label>
+            Known health conditions
+            <textarea id="conditions" placeholder="e.g. diabetes, asthma, hypertension"></textarea>
+          </label>
+
+          <button type="submit">Save Profile</button>
+        </form>
+
+        <div id="profileSummary" class="profile-summary hidden">
+          <p><strong>Name:</strong> <span id="profileName"></span></p>
+          <p><strong>Age:</strong> <span id="profileAge"></span></p>
+          <p><strong>Sex:</strong> <span id="profileSex"></span></p>
+          <p><strong>Weight:</strong> <span id="profileWeight"></span> kg</p>
+          <p><strong>Conditions:</strong> <span id="profileConditions"></span></p>
+          <button type="button" id="editProfile">Edit Profile</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="symptomCard">
+        <h2>Current Symptoms</h2>
+        <p>Describe what you are feeling now.</p>
+
+        <form id="symptomForm">
+          <label>
+            Symptoms
+            <textarea id="symptoms" placeholder="e.g. feeling tired, headache, thirst" required></textarea>
+          </label>
+          <button type="submit">Analyze Symptoms</button>
+        </form>
+      </section>
+
+      <section id="result" class="result hidden">
+        <div id="analysisOverlay" class="analysis-overlay hidden">
+          <div class="analysis-panel">
+            <div class="pulse-dot"></div>
+            <div class="analysis-text">
+              <span>Analyzing your symptoms</span>
+              <span>Reviewing health reports</span>
+            </div>
+            <div class="icon-strip">
+              <span class="icon icon-report"></span>
+              <span class="icon icon-stethoscope"></span>
+              <span class="icon icon-chart"></span>
+            </div>
+          </div>
+        </div>
+        <h2>Health Guidance</h2>
+        <div class="card result-card">
+          <h3>🩺 Health Summary</h3>
+          <p id="healthSummary"></p>
+        </div>
+
+        <div class="card result-card">
+          <h3>⚠️ Possible Deficiency / Cause</h3>
+          <p id="possibleCause"></p>
+        </div>
+
+        <div class="card result-card">
+          <h3>📊 Severity Level</h3>
+          <p id="severityLevel"></p>
+        </div>
+
+        <div class="card result-card">
+          <h3>🥗 Recommended Foods</h3>
+          <div id="recommendedFoods"></div>
+        </div>
+
+        <div class="card result-card">
+          <h3>💪 Lifestyle Suggestions</h3>
+          <div id="lifestyleSuggestions"></div>
+        </div>
+
+        <div class="card result-card">
+          <h3>📌 Important Advice</h3>
+          <p id="importantAdvice"></p>
+        </div>
+
+        <button type="button" id="analyzeAgain" class="secondary-button hidden">Analyze Again</button>
+
+        <p class="disclaimer">This is not a medical diagnosis. If symptoms persist or worsen, please consult a medical professional.</p>
+      </section>
+    </main>
+
+    <div id="profilePopup" class="profile-popup hidden" role="dialog" aria-modal="true" aria-label="Profile details">
+      <div class="popup-card">
+        <button id="closeProfilePopup" class="popup-close" aria-label="Close profile details">×</button>
+        <div class="popup-header">
+          <h3>Profile Overview</h3>
+          <p>Tap the badge to review saved details in one place.</p>
+        </div>
+        <div class="popup-body">
+          <p><strong>Name:</strong> <span id="profilePopupName"></span></p>
+          <p><strong>Age:</strong> <span id="profilePopupAge"></span></p>
+          <p><strong>Sex:</strong> <span id="profilePopupSex"></span></p>
+          <p><strong>Weight:</strong> <span id="profilePopupWeight"></span> kg</p>
+          <p><strong>Height:</strong> <span id="profilePopupHeight"></span></p>
+          <p><strong>Conditions:</strong> <span id="profilePopupConditions"></span></p>
+          <div class="popup-details" id="profilePopupDetails"></div>
+          <div class="popup-latest hidden" id="profilePopupLatest">
+            <h4>Latest Analysis</h4>
+            <p id="popupLatestCategories"></p>
+            <p id="popupLatestSummary"></p>
+            <p id="popupLatestAdvice"></p>
+          </div>
+          <div class="popup-actions">
+            <button id="clearProfileBtn" class="secondary-button">Clear Profile</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          })
+          .catch(function (err) {
+            console.warn('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+</body>
+</html>

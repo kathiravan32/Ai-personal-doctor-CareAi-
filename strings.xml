@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CareAi</string>
+    <string name="app_description">Your Personal Health Companion - Get health guidance based on your symptoms, age, and lifestyle</string>
+    <string name="app_version">1.0</string>
+    <string name="menu_analyze">Analyze Symptoms</string>
+    <string name="menu_profile">My Profile</string>
+    <string name="menu_about">About CareAi</string>
+    <string name="welcome_title">Welcome to CareAi</string>
+    <string name="welcome_subtitle">Your friendly health companion</string>
+    <string name="button_save">Save Profile</string>
+    <string name="button_analyze">Analyze Symptoms</string>
+    <string name="error_profile">Please save your profile first</string>
+    <string name="error_symptoms">Please describe your symptoms</string>
+    <string name="analyzing">Analyzing your symptoms...</string>
+    <string name="disclaimer">This is not a medical diagnosis. If symptoms persist or worsen, please consult a medical professional.</string>
+</resources>
